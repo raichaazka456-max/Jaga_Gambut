@@ -87,4 +87,7 @@ section.card-section,.home-paths{background:#fffdf8;border-color:var(--theme-bor
 .app-main .lesson-next:before{content:'';position:absolute;left:0;top:0;bottom:0;width:7px;background:#d77842}.app-main .lesson-next:after{content:'→';position:absolute;right:180px;bottom:-55px;color:rgba(213,227,174,.08);font:700 190px/1 Fraunces,Georgia,serif;pointer-events:none}.app-main .lesson-next>div{position:relative;z-index:1}.app-main .lesson-next .eyebrow{display:block;margin:0 0 9px;color:#d5e3ae!important;font-size:11px;letter-spacing:.12em}.app-main .lesson-next h2,.app-main .lesson-next h2 strong,.app-main .lesson-next>div h2{margin:0!important;color:#f4f1e8!important;font:600 29px/1.15 Fraunces,Georgia,serif;letter-spacing:-.02em}.app-main .lesson-next a.primary-button{position:relative;z-index:2;display:inline-flex;align-items:center;gap:16px;min-width:165px;justify-content:center;padding:13px 18px;border-radius:5px!important;background:#d77842!important;color:#18352e!important;font:800 12px 'Segoe UI',sans-serif;transition:transform .2s ease,background .2s ease}.app-main .lesson-next a.primary-button:after{content:'→';font-size:18px;line-height:10px}.app-main .lesson-next a.primary-button:hover{transform:translateY(-2px);background:#e4935e!important;color:#18352e!important}
 @media(max-width:650px){.app-main .lesson-next{align-items:flex-start;gap:22px;padding:26px 25px;flex-direction:column}.app-main .lesson-next h2,.app-main .lesson-next>div h2{font-size:25px}.app-main .lesson-next a.primary-button{width:100%}.app-main .lesson-next:after{right:-20px;bottom:-65px}}
 
-
+.kahoot-question-card .quiz-q {
+    color: #ffffff !important;
+    background: #183c32 !important;
+}

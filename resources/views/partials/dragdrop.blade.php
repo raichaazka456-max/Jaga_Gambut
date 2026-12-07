@@ -80,4 +80,8 @@
       <div class="victory-banner" id="victoryBanner">
         Misi Tuntas! Kamu berhasil memulihkan hidrologi gambut, melindungi tutupan lahan, dan memblokir seluruh pemicu karhutla. <span id="victoryNote"></span>
       </div>
+      <div class="achievement-badge" id="dragdropAchievement">
+        🏆 Achievement Terbuka: Penjaga Gambut Hebat!
+        <small>Kamu berhasil menyelesaikan seluruh misi Drag & Drop.</small>
+      </div>
     </section>
