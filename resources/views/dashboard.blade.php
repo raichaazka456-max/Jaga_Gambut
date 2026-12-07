@@ -12,6 +12,33 @@
     <div class="fact-card"><div class="fact-num amber">{{ $quiz }} / {{ $maxQuiz }}</div><h3>Skor Terbaik Kuis 3R</h3><p>Setiap jawaban benar bernilai 100 poin.</p></div>
     <div class="fact-card"><div class="fact-num orange">{{ $rank ? '#'.$rank : '-' }}</div><h3>Peringkat</h3><p>{{ $rank ? "Dari {$players} pemain di leaderboard." : 'Mainkan misi atau kuis untuk masuk peringkat.' }}</p></div>
     <div class="fact-card"><div class="fact-num teal">{{ $plays }}</div><h3>Total Percobaan</h3><p>Jumlah misi dan kuis yang sudah kamu selesaikan.</p></div>
+    <a class="fact-card achievement-stat-card" href="{{ route('achievements.index') }}">
+      <div class="fact-num teal">{{ $achievements['earnedCount'] }} / {{ $achievements['totalCount'] }}</div>
+      <h3>Pencapaian</h3>
+      <p>Badge yang sudah berhasil kamu buka.</p>
+      <span class="achievement-card-link">Lihat semua pencapaian →</span>
+    </a>
+  </div>
+</section>
+
+<section class="card-section dashboard-achievements">
+  <div class="section-header achievement-section-heading">
+    <div>
+      <h2>Pencapaian &amp; Lencana</h2>
+      <p>Kumpulkan lencana dari aktivitas belajarmu.</p>
+    </div>
+    <a class="btn-link" href="{{ route('achievements.index') }}">Lihat Semua</a>
+  </div>
+  <div class="achievement-preview-grid">
+    @foreach($achievements['items'] as $achievement)
+      @if($loop->iteration <= 4)
+        <div class="achievement-preview {{ $achievement['earned'] ? 'is-earned' : 'is-locked' }}">
+          <span class="achievement-icon">{{ $achievement['earned'] ? $achievement['icon'] : '🔒' }}</span>
+          <span class="achievement-preview-name">{{ $achievement['name'] }}</span>
+          <small>{{ $achievement['earned'] ? '✓ Didapatkan' : 'Terkunci' }}</small>
+        </div>
+      @endif
+    @endforeach
   </div>
 </section>
 
