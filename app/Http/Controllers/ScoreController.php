@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Score;
+use App\Support\AchievementService;
 use Illuminate\Http\Request;
 
 class ScoreController extends Controller
@@ -51,6 +52,7 @@ class ScoreController extends Controller
             'maxDrag' => count(config('gambut.cards')) * 100,
             'maxQuiz' => count(config('gambut.quiz')) * 100,
             'history' => Score::where('user_id', $uid)->latest()->limit(10)->get(),
+            'achievements' => AchievementService::forUser($request->user()),
         ]);
     }
 
