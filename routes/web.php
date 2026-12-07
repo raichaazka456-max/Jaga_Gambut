@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ScoreController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AchievementController;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::view('/design-preview', 'design-preview')->name('design.preview');
@@ -24,6 +25,7 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [ScoreController::class, 'dashboard'])->name('dashboard');
+    Route::get('/pencapaian', [AchievementController::class, 'index'])->name('achievements.index');
     Route::post('/score', [ScoreController::class, 'store'])->name('score.store');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
