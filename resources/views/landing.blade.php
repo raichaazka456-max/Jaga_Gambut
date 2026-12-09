@@ -406,7 +406,7 @@
 
     <footer class="lp-footer">
         <span><strong>Jaga Gambut</strong> — Media Edukasi Lahan Basah &amp; Pencegahan Kebakaran</span>
-        <span>Laravel • Edukasi Lingkungan</span>
+        <span>Edukasi Lingkungan Lahan Gambut</span>
     </footer>
 
 </body>
