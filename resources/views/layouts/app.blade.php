@@ -11,7 +11,7 @@
 <body class="app-body">
   <div class="app-shell">
     <aside class="app-sidebar">
-      <a class="sidebar-brand" href="{{ route('home') }}">
+      <a class="sidebar-brand" href="{{ route('landing') }}">
         <span class="brand-mark">JG</span>
         <span><strong>Jaga Gambut</strong><small>Ruang belajar lingkungan</small></span>
       </a>

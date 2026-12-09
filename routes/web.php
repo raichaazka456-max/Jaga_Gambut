@@ -6,7 +6,9 @@ use App\Http\Controllers\ScoreController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AchievementController;
 
-Route::get('/', [PageController::class, 'home'])->name('home');
+Route::view('/', 'landing')->name('landing');
+Route::get('/beranda', [PageController::class, 'home'])->name('home');
+
 Route::view('/design-preview', 'design-preview')->name('design.preview');
 Route::get('/materi', [PageController::class, 'materi'])->name('materi');
 Route::get('/materi/{key}', [PageController::class, 'materiDetail'])->name('materi.detail');
