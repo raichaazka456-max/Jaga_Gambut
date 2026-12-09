@@ -334,7 +334,7 @@
 
         <section id="tentang" class="lp-stats">
             <div class="stat-box">
-                <strong>2× Lebih Besar</strong>
+                <strong>2x Lebih Besar</strong>
                 <span>Kemampuan lahan gambut menyimpan karbon dibanding hutan mineral biasa.</span>
             </div>
             <div class="stat-box">
