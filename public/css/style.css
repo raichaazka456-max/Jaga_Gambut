@@ -870,16 +870,17 @@ footer {
 
 .kahoot-options {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    grid-template-columns: 1fr;
+    gap: .85rem;
 }
 
 .kahoot-option {
     display: flex;
     align-items: center;
     gap: .8rem;
-    min-height: 88px;
-    padding: 1rem;
+    min-height: 68px;
+    padding: .9rem 1.1rem;
+    background: #275847;
     border: 3px solid transparent;
     border-radius: 15px;
     color: #ffffff;
@@ -898,23 +899,6 @@ footer {
 
 .kahoot-option:disabled {
     cursor: default;
-}
-
-
-.kahoot-option.option-0 {
-    background: #c94040;
-}
-
-.kahoot-option.option-1 {
-    background: #287db5;
-}
-
-.kahoot-option.option-2 {
-    background: #c77d13;
-}
-
-.kahoot-option.option-3 {
-    background: #7b4aa8;
 }
 
 .answer-letter {
