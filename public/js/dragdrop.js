@@ -62,6 +62,11 @@ function tapZone(zone) {
   evaluateDrop(selectedCardEl, zone);
 }
 
+function getNormalizedDragScore() {
+  if (!TOTAL_CARDS) return 0;
+  return Math.max(0, Math.min(100, Math.round((score / (TOTAL_CARDS * 100)) * 100)));
+}
+
 async function evaluateDrop(card, zone) {
   if (card.classList.contains('used')) return;
   const feedback = document.getElementById('gameFeedback');
@@ -75,7 +80,8 @@ async function evaluateDrop(card, zone) {
 
     score += 100;
     solvedCount += 1;
-    document.getElementById('gameScore').textContent = score;
+    const displayScore = getNormalizedDragScore();
+    document.getElementById('gameScore').textContent = displayScore;
     document.getElementById('gameProgressText').textContent = `${solvedCount} / ${TOTAL_CARDS}`;
     document.getElementById('gameProgressBar').style.width = `${(solvedCount / TOTAL_CARDS) * 100}%`;
 
@@ -98,15 +104,15 @@ async function evaluateDrop(card, zone) {
     if (solvedCount === TOTAL_CARDS) {
       document.getElementById('victoryBanner').classList.add('show');
       const note = document.getElementById('victoryNote');
-      note.textContent = `Skor akhir: ${Math.max(score, 0)}. `;
-      const res = await postScore({ type: 'dragdrop', points: Math.max(score, 0) });
+      note.textContent = `Skor akhir: ${displayScore} / 100. `;
+      const res = await postScore({ type: 'dragdrop', points: displayScore });
       const span = document.createElement('span');
       span.innerHTML = saveNoteHtml(res);
       note.appendChild(span);
     }
   } else {
-    score -= 20;
-    document.getElementById('gameScore').textContent = score;
+    score = Math.max(0, score - 20);
+    document.getElementById('gameScore').textContent = getNormalizedDragScore();
 
     shakeElement(zone);
     shakeElement(card);
@@ -122,11 +128,11 @@ async function evaluateDrop(card, zone) {
 
     feedback.className = 'game-feedback error';
     if (targetZone === 'zona-larangan' && chosenZone !== 'zona-larangan') {
-      feedback.textContent = 'Salah Zona (-20 Poin)! Tindakan ini berbahaya dan memicu kebakaran gambut—seharusnya diblokir ke Zona Larangan!';
+      feedback.textContent = 'Salah Zona (-2 Poin)! Tindakan ini berbahaya dan memicu kebakaran gambut—seharusnya diblokir ke Zona Larangan!';
     } else if (targetZone !== 'zona-larangan' && chosenZone === 'zona-larangan') {
-      feedback.textContent = 'Salah Zona (-20 Poin)! Ini adalah aksi pemulihan lahan yang bermanfaat, bukan tindakan terlarang.';
+      feedback.textContent = 'Salah Zona (-2 Poin)! Ini adalah aksi pemulihan lahan yang bermanfaat, bukan tindakan terlarang.';
     } else {
-      feedback.textContent = 'Salah Kategori (-20 Poin)! Kartu ini memang solusi restorasi, tetapi kurang sesuai dengan fungsi zona tersebut.';
+      feedback.textContent = 'Salah Kategori (-2 Poin)! Kartu ini memang solusi restorasi, tetapi kurang sesuai dengan fungsi zona tersebut.';
     }
   }
 }

@@ -10,13 +10,13 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('subYearVal').textContent = `${years} Tahun`;
     document.getElementById('subCanalDepthText').textContent = `Dalam: ${drain} cm`;
 
-    // Update air di kanal
+    
     const canalWaterTop = 125 + Math.round(drain * 0.95);
     const canalWater = document.getElementById('subCanalWater');
     canalWater.setAttribute('y', canalWaterTop);
     canalWater.setAttribute('height', Math.max(15, 290 - canalWaterTop));
 
-    // Hitung penurunan tanah (subsiden)
+    
     const dropCm = Math.round(drain * 0.085 * years);
     const visualDrop = Math.min(135, Math.round(dropCm * 0.55));
     const currentSurfaceY = 125 + visualDrop;
@@ -25,12 +25,12 @@ document.addEventListener('DOMContentLoaded', () => {
     peatLayer.setAttribute('y', currentSurfaceY);
     peatLayer.setAttribute('height', 290 - currentSurfaceY);
 
-    // Pohon turun dan miring jika subsiden dalam
+    
     const tilt = dropCm > 50 ? Math.min(28, Math.round((dropCm - 50) * 0.25)) : 0;
     document.getElementById('subTree1').setAttribute('transform', `translate(150, ${currentSurfaceY}) rotate(${tilt})`);
     document.getElementById('subTree2').setAttribute('transform', `translate(360, ${currentSurfaceY}) rotate(${-tilt})`);
 
-    // Genangan banjir jika tanah turun > 65 cm
+    
     const floodLayer = document.getElementById('subFloodLayer');
     const floodLabel = document.getElementById('subFloodLabel');
     if (dropCm > 65) {
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
       floodLabel.style.display = 'none';
     }
 
-    // Panah penurunan
+    
     document.getElementById('subDropLine').setAttribute('y2', Math.max(130, currentSurfaceY));
     document.getElementById('subDepthLabel').textContent = `Amblas: -${dropCm} cm (${years} Thn)`;
 

@@ -1,6 +1,6 @@
 <section id="simulator-karbon" class="card-section">
   <div class="section-header">
-    <h2>3. Simulator Emisi Karbon Gambut</h2>
+    <h2>{{ empty($hideSimNumber) ? '3. ' : '' }}Simulator Emisi Karbon Gambut</h2>
     <p>Hitung perkiraan karbon dioksida yang terlepas ketika gambut terbakar, berdasarkan <strong>luas</strong> dan <strong>kedalaman lapisan yang terbakar</strong>. Angka bersifat estimasi edukatif.</p>
   </div>
   <div class="sim-grid">

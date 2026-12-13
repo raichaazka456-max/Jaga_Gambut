@@ -29,7 +29,7 @@
             line-height: 1.6;
         }
 
-        /* Navbar */
+        
         .lp-nav {
             position: sticky;
             top: 0;
@@ -74,7 +74,7 @@
         .lp-links a:hover { color: var(--green-dark); }
         .lp-nav-actions { display: flex; align-items: center; gap: 10px; }
 
-        /* Buttons */
+        
         .btn {
             display: inline-flex;
             align-items: center;
@@ -102,7 +102,7 @@
         }
         .btn-outline-dark:hover { border-color: var(--green-dark); background: #e8eee2; }
 
-        /* Hero Section */
+        
         .lp-hero-wrap { padding: 32px 7% 20px; }
         .lp-hero {
             background: var(--green-dark);
@@ -168,7 +168,7 @@
             font-size: 12px;
         }
 
-        /* Stats Strip */
+        
         .lp-stats {
             padding: 24px 7%;
             display: grid;
@@ -190,7 +190,7 @@
         }
         .stat-box span { font-size: 13px; color: var(--text-muted); }
 
-        /* Features */
+        
         .lp-section { padding: 52px 7%; }
         .lp-section-head { max-width: 640px; margin-bottom: 32px; }
         .lp-section-head h2 {
@@ -237,7 +237,7 @@
         }
         .feature-card a:hover { color: var(--orange-accent); }
 
-        /* Bottom CTA */
+        
         .lp-cta-wrap { padding: 10px 7% 64px; }
         .lp-cta {
             background: var(--green-dark);
@@ -257,7 +257,7 @@
         }
         .lp-cta p { color: #c8d9ca; font-size: 14px; max-width: 520px; }
 
-        /* Footer */
+        
         .lp-footer {
             border-top: 1px solid var(--border-line);
             background: var(--bg-paper);

@@ -18,7 +18,7 @@
       <div class="sidebar-label">MENU UTAMA</div>
       <nav class="sidebar-nav">
         <a class="{{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}"><span>⌂</span> Beranda</a>
-        <a class="{{ request()->routeIs('materi') ? 'active' : '' }}" href="{{ route('materi') }}"><span>▤</span> Materi Belajar</a>
+        <a class="{{ request()->routeIs('materi*') ? 'active' : '' }}" href="{{ route('materi') }}"><span>▤</span> Materi Belajar</a>
         <a class="{{ request()->routeIs('simulasi') ? 'active' : '' }}" href="{{ route('simulasi') }}"><span>◌</span> Simulasi</a>
         <a class="{{ request()->routeIs('misi') ? 'active' : '' }}" href="{{ route('misi') }}"><span>◇</span> Misi Interaktif</a>
         <a class="{{ request()->routeIs('perbandingan') ? 'active' : '' }}" href="{{ route('perbandingan') }}"><span>⇄</span> Perbandingan</a>

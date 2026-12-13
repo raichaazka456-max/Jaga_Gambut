@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('fireHotspot').setAttribute('rx', radius);
     document.getElementById('fireHotspotCore').setAttribute('rx', radius * 0.5);
 
-    // Semburan air membesar sesuai jumlah sumur bor
+    
     const jetMain = document.getElementById('waterJetMain');
     const jetDash = document.getElementById('waterJetDash');
     if (wells === 0) {

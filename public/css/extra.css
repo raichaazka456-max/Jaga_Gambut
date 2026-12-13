@@ -1,10 +1,10 @@
-/* Tambahan untuk halaman baru. style.css asli tidak diubah; hanya memakai variabel & kelas yang sama. */
+
 .nav-links form { display: inline; }
 
-/* Navigasi multi-halaman dan halaman pengantar */
+
 .page-intro{padding:2.8rem 0 1.1rem;max-width:760px}.page-intro .eyebrow{display:block;color:var(--teal-light);font-size:.75rem;font-weight:800;letter-spacing:.14em;margin-bottom:.65rem}.page-intro h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin:0 0 .65rem;color:#f4f1e8}.page-intro p{color:var(--text-soft);max-width:650px;margin:0;font-size:1rem}.home-paths{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:18px;padding:2rem;margin-bottom:2rem}.home-path-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}.home-path{min-height:180px;position:relative;padding:1.1rem;text-decoration:none;color:var(--text-main);background:#1e2520;border:1px solid #3a463d;border-radius:12px;transition:border-color .2s ease,transform .2s ease}.home-path:hover{border-color:var(--teal-light);transform:translateY(-2px)}.home-path span{display:block;color:var(--teal-light);font-size:.75rem;font-weight:800;margin-bottom:2.5rem}.home-path strong{display:block;font-size:1rem;margin-bottom:.35rem}.home-path small{display:block;color:var(--text-soft);line-height:1.45;font-size:.8rem;padding-right:.5rem}.home-path b{position:absolute;right:1rem;bottom:.85rem;color:var(--teal-light);font-size:1.25rem}@media(max-width:900px){.home-path-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:540px){.home-path-grid{grid-template-columns:1fr}.page-intro{padding-top:1.8rem}.home-paths{padding:1.2rem}}
 
-/* Tema utama Jaga Gambut: terang, tenang, dan fokus pada pembelajaran. */
+
 :root{--bg-dark:#f7f5ee;--bg-card:#fffdf8;--bg-card-alt:#eef2e8;--moss-primary:#2e6b54;--moss-hover:#245844;--teal-light:#477c62;--emerald:#3d795b;--amber:#c47d2d;--orange-fire:#c85b32;--red-danger:#b94a43;--text-main:#18352e;--text-soft:#64746c;--border-subtle:#dbe3d8;--shadow-lg:0 8px 24px rgba(36,67,51,.08)}
 body{background:#f7f5ee;color:#18352e}
 nav{background:rgba(247,245,238,.96);border-bottom:1px solid #dbe3d8;backdrop-filter:none}
@@ -15,11 +15,11 @@ section.card-section,.home-paths{background:#fffdf8;border-color:#dbe3d8;box-sha
 footer{background:#edf1e6;color:#64746c;border-top:1px solid #dbe3d8}.primary-button,.btn-link{background:#2e6b54;color:#fff}.btn-link{padding:.65rem 1rem;border-radius:6px;display:inline-block}.btn-link:hover{text-decoration:none;background:#245844}
 @media(max-width:700px){.nav-inner{align-items:flex-start}.nav-links{gap:.15rem}.nav-links a{font-size:.78rem;padding:.35rem .45rem}.hero{padding:1.5rem}.hero h1{font-size:2rem}.container{padding:1rem}}
 
-/* Dashboard-style shell: navigasi tetap, isi halaman fokus pada satu kegiatan. */
+
 .app-body{background:#f4f6f1;color:#18352e}.app-shell{min-height:100vh;display:flex}.app-sidebar{position:fixed;inset:0 auto 0 0;width:245px;padding:28px 17px 20px;background:#183c32;color:#e5efe3;display:flex;flex-direction:column;z-index:20}.sidebar-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#f5f8ef;padding:0 9px 29px;border-bottom:1px solid rgba(230,245,226,.14)}.brand-mark{display:grid;place-items:center;width:36px;height:36px;background:#b4cc83;border-radius:9px;color:#183c32;font-size:11px;font-weight:800}.sidebar-brand strong{display:block;font-size:15px;letter-spacing:.01em}.sidebar-brand small{display:block;color:#a9c1ad;font-size:9px;margin-top:3px}.sidebar-label{margin:28px 10px 10px;color:#8eafa0;font-size:9px;letter-spacing:.16em;font-weight:800}.sidebar-label-secondary{margin-top:25px}.sidebar-nav{display:flex;flex-direction:column;gap:3px}.sidebar-nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;color:#bad0c0;text-decoration:none;font-size:12px;border-radius:7px;transition:background .18s,color .18s}.sidebar-nav a span{width:18px;text-align:center;color:#9fbd9e;font-size:17px}.sidebar-nav a:hover{background:rgba(214,235,204,.1);color:#fff}.sidebar-nav a.active{background:#b4cc83;color:#183c32;font-weight:800}.sidebar-nav a.active span{color:#183c32}.sidebar-bottom{margin-top:auto;padding:0 5px}.sidebar-tip{padding:17px 14px;background:#275847;border-radius:8px;margin-bottom:15px}.sidebar-tip strong{display:block;font:600 17px/1.2 Fraunces,Georgia,serif;color:#f4f6e9}.sidebar-tip small{display:block;color:#b8d0bd;font-size:10px;line-height:1.4;margin-top:9px}.sidebar-login,.sidebar-logout{display:block;width:100%;padding:10px 12px;border:0;background:transparent;color:#c1d6c3;text-align:left;text-decoration:none;font:600 11px inherit;cursor:pointer}.sidebar-login:hover,.sidebar-logout:hover{color:#fff}.app-main{width:calc(100% - 245px);margin-left:245px;min-height:100vh}.app-topbar{height:72px;background:#fff;border-bottom:1px solid #e0e7de;padding:0 38px;display:flex;align-items:center;justify-content:space-between}.topbar-kicker{display:block;font-size:8px;letter-spacing:.15em;color:#789180;font-weight:800;margin-bottom:4px}.app-topbar strong{font-size:14px;color:#18352e}.topbar-user{display:flex;align-items:center;gap:10px;color:#64746c;font-size:11px}.topbar-user a{color:#2e6b54;text-decoration:none;font-weight:700}.status-dot{width:6px;height:6px;background:#8fb56e;border-radius:50%}.avatar{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#dbe9d4;color:#2e6b54!important}.app-main>.container{max-width:1180px;padding:0 38px 25px}.app-main footer{margin:0;padding:18px 38px;background:#fff;color:#849489;border-top:1px solid #e0e7de;font-size:10px}.app-main footer span{color:#d18950;margin:0 4px}.app-main .hero{margin-top:31px}.app-main nav{position:static;background:none;border:0;padding:0}.app-main .nav-links{display:none}
 @media(max-width:800px){.app-sidebar{position:relative;width:100%;height:auto;min-height:0;padding:14px}.app-shell{display:block}.app-main{width:100%;margin-left:0}.sidebar-brand{padding-bottom:12px}.sidebar-label,.sidebar-bottom{display:none}.sidebar-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:12px}.sidebar-nav a{padding:8px 5px;justify-content:center;flex-direction:column;gap:2px;font-size:9px}.sidebar-nav a span{font-size:14px}.app-topbar{height:60px;padding:0 16px}.topbar-user span:not(.status-dot){display:none}.app-main>.container{padding:0 16px 20px}.app-main footer{padding:15px 16px}.page-intro{padding-top:25px}}
 
-/* Palet 60-35-5: 60% krem terang, 35% hijau gambut, 5% jingga sebagai aksen. */
+
 :root{--theme-main:#f4f1e8;--theme-secondary:#183c32;--theme-secondary-soft:#275847;--theme-accent:#d77842;--theme-ink:#18352e;--theme-muted:#60736a;--theme-border:#d9e1d6}
 html,body,.app-body{background:var(--theme-main);color:var(--theme-ink)}
 .app-sidebar{background:var(--theme-secondary);color:#edf4e9}.app-topbar{background:#fffdf8;border-bottom-color:var(--theme-border)}.sidebar-brand,.sidebar-brand strong,.sidebar-brand small{color:#f3f7eb}.sidebar-brand small{color:#a9c5b0}.sidebar-label{color:#91b09d}.sidebar-nav a{color:#c1d5c5}.sidebar-nav a span{color:#a9c88f}.sidebar-nav a.active{background:#d5e3ae;color:var(--theme-ink)}.sidebar-nav a.active span{color:var(--theme-ink)}.sidebar-tip{background:var(--theme-secondary-soft)}.sidebar-tip strong{color:#f4f6e9}.sidebar-tip small{color:#c0d4bd}.sidebar-login,.sidebar-logout{color:#c4d8c8}
@@ -30,19 +30,19 @@ section.card-section,.home-paths{background:#fffdf8;border-color:var(--theme-bor
 .materi-index-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.materi-index-card{display:block;position:relative;padding:24px 25px;min-height:190px;background:#e8eee2;border:1px solid #cbd9c8;border-radius:8px;text-decoration:none}.materi-index-card:hover{border-color:var(--theme-accent);transform:translateY(-2px)}.materi-index-number{color:var(--theme-accent);font-weight:800;font-size:12px}.materi-index-card h2{font:600 24px/1.1 Fraunces,Georgia,serif;margin:27px 0 9px}.materi-index-card p{font-size:12px;line-height:1.55;max-width:440px;margin:0 0 18px}.materi-index-card strong{font-size:11px;color:var(--theme-secondary)}.lesson-head{padding:28px 0 20px;max-width:720px}.back-link{display:inline-block;margin-bottom:27px;font-size:12px;text-decoration:none;color:var(--theme-secondary)}.lesson-head h1{font:600 clamp(32px,5vw,52px)/1.08 Fraunces,Georgia,serif;margin:9px 0 13px}.lesson-head p{font-size:15px;line-height:1.7;max-width:680px}.lesson-content{max-width:900px}.lesson-points{display:grid;gap:0}.lesson-point{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--theme-border)}.lesson-point:first-child{padding-top:0}.lesson-point:last-child{border-bottom:0;padding-bottom:0}.lesson-point>span{color:var(--theme-accent);font-weight:800;font-size:12px;padding-top:5px}.lesson-point h2{font:600 23px/1.2 Fraunces,Georgia,serif;margin:0 0 8px}.lesson-point p{font-size:14px;line-height:1.75;margin:0;max-width:720px}.lesson-next{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:23px 26px;margin:0 0 35px;background:var(--theme-secondary);border-radius:8px}.lesson-next .eyebrow{color:#cbdcac!important;margin-bottom:5px}.lesson-next h2{color:#f4f6e9;font:600 22px Fraunces,Georgia,serif;margin:0}.lesson-next .primary-button{white-space:nowrap;background:var(--theme-accent)}
 @media(max-width:650px){.materi-index-grid{grid-template-columns:1fr}.lesson-next{align-items:flex-start;flex-direction:column}.lesson-point{grid-template-columns:32px 1fr}}
 
-/* Reset aturan nav lama agar sidebar tidak mendapatkan kotak putih. */
+
 .app-sidebar nav,.app-sidebar .sidebar-nav{position:static!important;display:flex;background:transparent!important;border:0!important;padding:0!important;backdrop-filter:none!important;box-shadow:none!important}
 .app-sidebar .sidebar-nav a{background:transparent!important;color:#c1d5c5!important}.app-sidebar .sidebar-nav a span{color:#a9c88f!important}.app-sidebar .sidebar-nav a.active{background:#d5e3ae!important;color:#18352e!important}.app-sidebar .sidebar-nav a.active span{color:#18352e!important}
 .app-sidebar .sidebar-label{background:transparent!important}.app-sidebar .sidebar-bottom{background:transparent!important}
 
-/* Perbaikan keterbacaan tombol dan link aksi. */
+
 .lesson-next h2,.lesson-next h2 strong,.lesson-next .eyebrow{color:#d5e3ae!important;text-shadow:none!important}
 .lesson-next a,.lesson-next a h2{color:#18352e!important}
 
 .app-main a.btn-link,.app-main a.primary-button{display:inline-block;background:#d77842!important;color:#18352e!important;text-decoration:none!important;font-weight:800!important;border:0!important;line-height:1.2}.app-main a.btn-link:hover,.app-main a.primary-button:hover{background:#c76536!important;color:#fff!important}.app-main .section-header h2,.app-main .section-header p,.app-main .data-table th,.app-main .data-table td,.app-main .compare-desc{color:#18352e}.app-main .data-table th{font-weight:800}.app-main .data-table td{color:#60736a}.app-main .data-table td strong{color:#18352e}.app-main .data-table a{color:#183c32!important}.auth-form label{color:#18352e!important}.auth-form input{color:#18352e!important;background:#fffdf8!important}.auth-box .btn-spark{color:#fff!important;background:#d77842!important}.auth-box .btn-link{background:#d77842!important;color:#18352e!important}
-/* Perbaikan keterbacaan komponen interaktif pada tema terang. */
+
 .quiz-item{background:#e8eee2!important;border:1px solid #b9cbb8!important;color:#18352e!important}.quiz-q{color:#18352e!important;font-weight:800}.quiz-opt{background:#183c32!important;color:#f4f1e8!important;border:1px solid #2b5c4b!important}.quiz-opt:hover:not(:disabled){background:#275847!important;color:#fff!important;border-color:#d77842!important}.quiz-opt.correct{background:#d5e3ae!important;color:#18352e!important;border-color:#6f965f!important}.quiz-opt.wrong{background:#f1d4c9!important;color:#71392d!important;border-color:#c85b32!important}.quiz-exp{background:#fffdf8!important;color:#365d4c!important;border-left-color:#d77842!important}.lesson-activity{margin:28px 0}.lesson-activity-heading{margin:0 0 14px}.lesson-activity-heading h2{color:#18352e!important;font:600 26px/1.2 Fraunces,Georgia,serif;margin:0}.lesson-activity .card-section{margin-bottom:0}.lesson-next h2{color:#d5e3ae!important}.lesson-next .eyebrow{color:#d5e3ae!important}.lesson-next .primary-button{color:#18352e!important;text-decoration:none;border:0}
-/* Kontras teks wajib: jangan gunakan warna terang di atas latar terang. */
+
 .app-main h1,.app-main h2,.app-main h3,.app-main h4,.app-main strong,.app-main label{color:var(--theme-ink)}
 .lesson-next h2,.lesson-next strong,.lesson-next a.primary-button{color:#18352e!important}.lesson-next{background:#183c32!important}.lesson-next .eyebrow{color:#d5e3ae!important}.action-card{background:#fffdf8!important;color:#18352e!important;border-color:#b9cbb8!important}.action-card h4{color:#18352e!important}.action-card p{color:#60736a!important}.drop-zone{background:#e8eee2!important;color:#18352e!important}.drop-zone .zone-title{color:#18352e!important}.drop-zone .zone-desc{color:#60736a!important}.zone-danger{background:#f1d4c9!important}.zone-danger .zone-title,.zone-danger .zone-desc{color:#71392d!important}
 .app-main p,.app-main li,.app-main small{color:var(--theme-muted)}
@@ -75,14 +75,14 @@ section.card-section,.home-paths{background:#fffdf8;border-color:var(--theme-bor
 .materi-panel.active { display: block; }
 .materi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; }
 
-/* Harus diletakkan paling akhir agar tidak tertimpa aturan h2 global. */
+
 .app-main .lesson-next h2,
 .app-main .lesson-next h2 strong,
 .app-main .lesson-next > div h2 { color:#d5e3ae !important; opacity:1 !important; text-shadow:none !important; }
 .app-main .lesson-next .eyebrow { color:#d5e3ae !important; }
 .app-main .lesson-next a.primary-button { color:#18352e !important; background:#d5e3ae !important; }
 
-/* CTA materi berikutnya: dibuat sebagai panel transisi yang lebih rapi. */
+
 .app-main .lesson-next{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:148px;padding:30px 38px 30px 42px;margin:30px 0 42px;border:1px solid rgba(213,227,174,.18)!important;border-radius:12px!important;background:#183c32!important;box-shadow:0 12px 24px rgba(24,60,50,.12)}
 .app-main .lesson-next:before{content:'';position:absolute;left:0;top:0;bottom:0;width:7px;background:#d77842}.app-main .lesson-next:after{content:'→';position:absolute;right:180px;bottom:-55px;color:rgba(213,227,174,.08);font:700 190px/1 Fraunces,Georgia,serif;pointer-events:none}.app-main .lesson-next>div{position:relative;z-index:1}.app-main .lesson-next .eyebrow{display:block;margin:0 0 9px;color:#d5e3ae!important;font-size:11px;letter-spacing:.12em}.app-main .lesson-next h2,.app-main .lesson-next h2 strong,.app-main .lesson-next>div h2{margin:0!important;color:#f4f1e8!important;font:600 29px/1.15 Fraunces,Georgia,serif;letter-spacing:-.02em}.app-main .lesson-next a.primary-button{position:relative;z-index:2;display:inline-flex;align-items:center;gap:16px;min-width:165px;justify-content:center;padding:13px 18px;border-radius:5px!important;background:#d77842!important;color:#18352e!important;font:800 12px 'Segoe UI',sans-serif;transition:transform .2s ease,background .2s ease}.app-main .lesson-next a.primary-button:after{content:'→';font-size:18px;line-height:10px}.app-main .lesson-next a.primary-button:hover{transform:translateY(-2px);background:#e4935e!important;color:#18352e!important}
 @media(max-width:650px){.app-main .lesson-next{align-items:flex-start;gap:22px;padding:26px 25px;flex-direction:column}.app-main .lesson-next h2,.app-main .lesson-next>div h2{font-size:25px}.app-main .lesson-next a.primary-button{width:100%}.app-main .lesson-next:after{right:-20px;bottom:-65px}}
@@ -92,7 +92,7 @@ section.card-section,.home-paths{background:#fffdf8;border-color:var(--theme-bor
     background: #183c32 !important;
 }
 
-/* Achievement / Lencana */
+
 .achievement-stat-card{display:block;text-decoration:none;color:var(--theme-ink);position:relative;transition:border-color .18s,transform .18s}
 .achievement-stat-card:hover{border-color:var(--theme-secondary);transform:translateY(-2px)}
 .achievement-stat-card h3{color:var(--theme-ink)}
@@ -135,7 +135,7 @@ section.card-section,.home-paths{background:#fffdf8;border-color:var(--theme-bor
 @media(max-width:720px){.achievement-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.achievement-list-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.achievement-page-summary{align-items:flex-start}.achievement-item{min-height:125px}}
 @media(max-width:480px){.achievement-list-grid{grid-template-columns:1fr}.achievement-section-heading{align-items:flex-start;flex-direction:column}.achievement-page-summary{flex-direction:column}.achievement-summary-count{flex-direction:row;gap:9px;width:100%}}
 
-/* Kuis kontras tinggi agar jelas dibaca di proyektor */
+
 .app-main .quiz-start-screen,
 .quiz-start-screen {
     background: #dce8d8;
@@ -191,6 +191,7 @@ section.card-section,.home-paths{background:#fffdf8;border-color:var(--theme-bor
     border: 1px solid #9eb59c;
 }
 
+
 #quizProgress {
     background: #2e6b54;
 }
@@ -242,4 +243,431 @@ section.card-section,.home-paths{background:#fffdf8;border-color:var(--theme-bor
 .app-main .correct-answer-note,
 .app-main .correct-answer-note strong {
     color: #102a22 !important;
+}
+
+
+
+.subbab-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 1.75rem;
+    margin-bottom: 0.95rem;
+}
+
+.app-main a.subbab-back-btn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid #9eb59c;
+    background: #fffdf8;
+    color: #183c32;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.app-main a.subbab-back-btn:hover {
+    background: #e8eee2;
+    border-color: #183c32;
+}
+
+.materi-stepper {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.app-main .materi-step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.65rem 0.7rem;
+    border-radius: 10px;
+    border: 1px solid #cdd9c9;
+    background: #fffdf8;
+    text-decoration: none;
+    color: #18352e;
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.app-main .materi-step:hover {
+    border-color: #2e6b54;
+    background: #edf3e8;
+    transform: translateY(-1px);
+}
+
+.app-main .materi-step .step-num {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #d77842;
+    letter-spacing: 0.06em;
+}
+
+.app-main .materi-step .step-title {
+    font-size: 0.77rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #18352e;
+}
+
+.app-main .materi-step.is-active {
+    background: #183c32;
+    border-color: #183c32;
+}
+
+.app-main .materi-step.is-active .step-num {
+    color: #d5e3ae;
+}
+
+.app-main .materi-step.is-active .step-title {
+    color: #ffffff;
+}
+
+.app-main .materi-step.is-eval {
+    border-color: #e2b887;
+    background: #fdf6ec;
+}
+
+.app-main .materi-step.is-eval.is-active {
+    background: #d77842;
+    border-color: #c76536;
+}
+
+.app-main .materi-step.is-eval.is-active .step-num,
+.app-main .materi-step.is-eval.is-active .step-title {
+    color: #18352e;
+}
+
+@media (max-width: 980px) {
+    .materi-stepper {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .materi-stepper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.materi-detail-intro {
+    padding-top: 1.35rem;
+}
+
+.lesson-content-full {
+    max-width: 100%;
+}
+
+.lesson-point h3 {
+    font: 600 1.25rem/1.25 Fraunces, Georgia, serif;
+    margin: 0 0 0.45rem;
+    color: #18352e;
+}
+
+.materi-hero-figure {
+    margin: 0 0 1.6rem;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #cdd9c9;
+    background: #f4f1e8;
+}
+
+.materi-hero-figure img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.materi-hero-figure figcaption {
+    padding: 0.7rem 1rem;
+    font-size: 0.85rem;
+    color: #495d52;
+    background: #edf3e8;
+    border-top: 1px solid #d5e0d3;
+}
+
+.materi-learning-tip {
+    margin-top: 1.4rem;
+    padding: 0.95rem 1.15rem;
+    border-radius: 10px;
+    background: #f8f1e1;
+    border: 1px solid #e4c892;
+    border-left: 4px solid #d77842;
+    font-size: 0.9rem;
+    color: #4d3917;
+}
+
+.materi-learning-tip strong {
+    color: #3a290d;
+}
+
+
+.materi-index-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.materi-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.materi-index-card h2 {
+    margin-top: 0.2rem;
+}
+
+.materi-card-status {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: #fffdf8;
+    border: 1px solid #cbd9c8;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #60736a;
+}
+
+.materi-card-status.is-done {
+    background: #d5e3ae;
+    border-color: #96b877;
+    color: #183c32;
+}
+
+.materi-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid #d3dfd0;
+}
+
+.materi-card-meta span {
+    font-size: 0.76rem;
+    color: #60736a;
+    font-weight: 600;
+}
+
+.materi-eval-banner {
+    margin-top: 1.4rem;
+    padding: 1.65rem 1.85rem;
+    border-radius: 12px;
+    background: #183c32;
+    border-left: 6px solid #d77842;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.materi-eval-copy {
+    max-width: 680px;
+}
+
+.materi-eval-banner .eyebrow {
+    display: block;
+    color: #d5e3ae !important;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.45rem;
+}
+
+.app-main .materi-eval-banner h2 {
+    color: #ffffff !important;
+    font: 600 1.45rem/1.2 Fraunces, Georgia, serif;
+    margin-bottom: 0.45rem;
+}
+
+.app-main .materi-eval-banner p {
+    color: #d5e3cf !important;
+    font-size: 0.92rem;
+    margin-bottom: 0.75rem;
+}
+
+.app-main .materi-eval-banner a.primary-button {
+    padding: 0.85rem 1.35rem;
+    border-radius: 8px;
+    white-space: nowrap;
+    background: #c45822 !important;
+    color: #ffffff !important;
+}
+
+.app-main .materi-eval-banner a.primary-button:hover {
+    background: #a94617 !important;
+    color: #ffffff !important;
+}
+
+
+.evaluasi-topics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.app-main .evaluasi-topic-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    background: #e8eee2;
+    border: 1px solid #cbd9c8;
+    text-decoration: none;
+    color: #18352e;
+    transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.app-main .evaluasi-topic-chip:hover {
+    border-color: #d77842;
+    background: #edf3e8;
+}
+
+.app-main .evaluasi-topic-chip span {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #d77842;
+}
+
+.app-main .evaluasi-topic-chip strong {
+    font-size: 0.86rem;
+    color: #18352e;
+}
+
+@media (max-width: 820px) {
+    .evaluasi-topics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .evaluasi-topics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.quiz-section-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.85rem;
+}
+
+.pill.pill-done {
+    background: #d5e3ae;
+    border-color: #96b877;
+    color: #183c32;
+    font-weight: 800;
+}
+
+.quiz-start-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+}
+
+.quiz-start-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: #fffdf8;
+    border: 1px solid #9eb59c;
+    color: #183c32;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.quiz-prev-score {
+    margin: 0 auto 1.25rem;
+    max-width: 440px;
+    padding: 0.55rem 0.95rem;
+    border-radius: 8px;
+    background: #edf3e8;
+    border: 1px solid #9eb59c;
+    color: #183c32;
+    font-size: 0.88rem;
+}
+
+.quiz-topic-badge {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: #d5e3ae;
+    border: 1px solid #96b877;
+    color: #183c32;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.quiz-grade-line {
+    margin-top: 0.45rem;
+    color: #183c32;
+    font-size: 0.95rem;
+}
+
+.quiz-result-next {
+    margin-top: 1rem;
+}
+
+.app-main #quizResult.game-feedback.success .quiz-result-next a.primary-button,
+.app-main .quiz-result-next a.primary-button {
+    padding: 0.78rem 1.3rem;
+    border-radius: 8px;
+    background: #c45822 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+.app-main #quizResult.game-feedback.success .quiz-result-next a.primary-button:hover,
+.app-main .quiz-result-next a.primary-button:hover {
+    background: #a94617 !important;
+    color: #ffffff !important;
+}
+
+.lesson-next-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+}
+
+.app-main .lesson-next a.btn-next-secondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.78rem 1.1rem;
+    border-radius: 6px;
+    border: 1px solid rgba(213, 227, 174, 0.45);
+    color: #f4f1e8 !important;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.app-main .lesson-next a.btn-next-secondary:hover {
+    background: rgba(255, 255, 255, 0.16);
 }

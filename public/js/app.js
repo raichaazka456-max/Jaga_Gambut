@@ -1,4 +1,4 @@
-// Helper bersama: kirim skor ke server (hanya untuk pengguna yang sudah login).
+
 async function postScore(payload) {
   if (!window.APP.auth) return { guest: true };
   try {

@@ -11,6 +11,7 @@ Route::get('/beranda', [PageController::class, 'home'])->name('home');
 
 Route::view('/design-preview', 'design-preview')->name('design.preview');
 Route::get('/materi', [PageController::class, 'materi'])->name('materi');
+Route::get('/materi/evaluasi', [PageController::class, 'materiEvaluasi'])->name('materi.evaluasi');
 Route::get('/materi/{key}', [PageController::class, 'materiDetail'])->name('materi.detail');
 Route::get('/simulasi', [PageController::class, 'simulasi'])->name('simulasi');
 Route::get('/misi', [PageController::class, 'misi'])->name('misi');

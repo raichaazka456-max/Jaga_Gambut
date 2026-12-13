@@ -1,6 +1,6 @@
 <section id="simulator-asap" class="card-section">
   <div class="section-header">
-    <h2>2. Simulator Sebaran Asap &amp; Kualitas Udara (ISPU)</h2>
+    <h2>{{ empty($hideSimNumber) ? '2. ' : '' }}Simulator Sebaran Asap &amp; Kualitas Udara (ISPU)</h2>
     <p>Atur luas lahan gambut yang terbakar dan arah angin untuk melihat bagaimana kabut asap memengaruhi <strong>Indeks Standar Pencemar Udara (ISPU)</strong> di permukiman.</p>
   </div>
   <div class="sim-grid">

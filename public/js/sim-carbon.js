@@ -1,4 +1,4 @@
-const CRB_T_PER_HA_CM = 18; // estimasi edukatif ton CO2 per ha per cm gambut
+const CRB_T_PER_HA_CM = 18; 
 const CRB_CAR_T_YEAR = 4.6;
 
 function crbFmt(n) { return Math.round(n).toLocaleString('id-ID'); }

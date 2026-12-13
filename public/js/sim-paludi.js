@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('paludiBadge').textContent = info.badge;
     document.getElementById('paludiNarration').innerHTML = info.note;
 
-    // Ganti ilustrasi tanaman sesuai pilihan
+    
     ['sagu', 'purun', 'gelam', 'monokultur'].forEach(key => {
       const el = document.getElementById(`cropSvg-${key}`);
       if (el) el.style.display = (key === currentCrop) ? 'block' : 'none';

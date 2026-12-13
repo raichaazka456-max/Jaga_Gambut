@@ -1,6 +1,6 @@
 <section id="sim-subsidence" class="card-section">
   <div class="section-header">
-    <h2>4. Simulator Subsiden (Penurunan Permukaan Tanah Gambut)</h2>
+    <h2>{{ empty($hideSimNumber) ? '4. ' : '' }}Simulator Subsiden (Penurunan Permukaan Tanah Gambut)</h2>
     <p>Geser kedalaman parit dan durasi tahun untuk melihat bagaimana tanah gambut mengempis permanen, membuat pohon miring, dan memicu banjir.</p>
   </div>
 
@@ -18,17 +18,17 @@
           </linearGradient>
         </defs>
 
-        <!-- Langit -->
+        
         <rect x="0" y="0" width="640" height="125" fill="url(#subSky)"/>
 
-        <!-- Garis Elevasi Awal (Tahun ke-0) -->
+        
         <line x1="45" y1="125" x2="490" y2="125" stroke="#fde047" stroke-width="2" stroke-dasharray="6 4"/>
         <rect x="50" y="101" width="215" height="20" rx="4" fill="#1e293b" stroke="#fde047" stroke-width="1"/>
         <text x="58" y="115" fill="#fde047" font-size="11" font-weight="bold">Permukaan Awal Gambut (0 cm)</text>
 
-        <!-- Lapisan Gambut (Menyusut ke bawah) -->
+        
         <rect id="subPeatLayer" x="45" y="125" width="445" height="165" fill="#4e342e"/>
-        <!-- Tekstur serat gambut -->
+        
         <g id="subPeatFibers" stroke="#2d1b18" stroke-width="2" opacity="0.6">
           <line x1="70" y1="160" x2="130" y2="160"/>
           <line x1="210" y1="185" x2="290" y2="185"/>
@@ -36,21 +36,21 @@
           <line x1="110" y1="230" x2="190" y2="230"/>
         </g>
 
-        <!-- Genangan Banjir Musim Hujan (muncul saat tanah amblas dalam) -->
+        
         <rect id="subFloodLayer" x="45" y="125" width="445" height="0" fill="url(#subWater)"/>
         <text id="subFloodLabel" x="265" y="140" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold" style="display:none;">GENANGAN BANJIR PERMANEN</text>
 
-        <!-- Kanal Drainase di Kanan -->
+        
         <rect x="490" y="125" width="150" height="165" fill="#182220"/>
         <rect id="subCanalWater" x="490" y="210" width="150" height="80" fill="url(#subWater)"/>
         <text x="565" y="145" text-anchor="middle" fill="#99f6e4" font-size="11" font-weight="bold">Kanal Drainase</text>
         <text id="subCanalDepthText" x="565" y="162" text-anchor="middle" fill="#bae6fd" font-size="11">Dalam: 60 cm</text>
 
-        <!-- Lapisan Tanah Mineral Dasar -->
+        
         <rect x="0" y="290" width="640" height="80" fill="#1f1614"/>
         <text x="55" y="348" fill="#a8a29e" font-size="12" font-weight="bold">Lapisan Tanah Mineral Dasar (Tidak Menyusut)</text>
 
-        <!-- Pohon (Akan turun & miring saat subsiden parah) -->
+        
         <g id="subTree1" transform="translate(150, 125)">
           <rect x="-6" y="-58" width="12" height="58" fill="#5c4033"/>
           <circle cx="0" cy="-70" r="30" fill="#10b981"/>
@@ -60,7 +60,7 @@
           <circle cx="0" cy="-62" r="26" fill="#059669"/>
         </g>
 
-        <!-- Mistar Ukur Kiri -->
+        
         <rect x="0" y="125" width="45" height="165" fill="#0f172a"/>
         <line x1="45" y1="125" x2="45" y2="290" stroke="#64748b" stroke-width="2"/>
         <text x="6" y="138" fill="#94a3b8" font-size="10">0cm</text>
@@ -68,7 +68,7 @@
         <text x="6" y="225" fill="#94a3b8" font-size="10">-100</text>
         <text x="6" y="270" fill="#94a3b8" font-size="10">-150</text>
 
-        <!-- Panah Indikator Penurunan -->
+        
         <g id="subArrowGroup">
           <line id="subDropLine" x1="255" y1="125" x2="255" y2="145" stroke="#f87171" stroke-width="3"/>
           <rect x="175" y="152" width="165" height="24" rx="6" fill="#7f1d1d" stroke="#f87171"/>

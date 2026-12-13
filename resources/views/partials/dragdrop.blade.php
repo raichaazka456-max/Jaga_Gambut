@@ -20,7 +20,7 @@
         Petunjuk: Tempatkan {{ $total - $danger }} aksi restorasi ke zona lahan yang sesuai, dan blokir {{ $danger }} tindakan berbahaya ke Zona Larangan!
       </div>
 
-      <!-- Kartu Tindakan -->
+      
       <div class="cards-deck" id="cardsDeck">
         @foreach($cards as $c)
         <div class="action-card" draggable="true" data-id="{{ $c['id'] }}" data-target="{{ $c['target'] }}" data-exp="{{ $c['exp'] }}" onclick="selectCard(this)">
