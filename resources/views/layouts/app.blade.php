@@ -16,9 +16,50 @@
         <span><strong>Jaga Gambut</strong><small>Ruang belajar lingkungan</small></span>
       </a>
       <div class="sidebar-label">MENU UTAMA</div>
+      @php
+        $sidebarMateri = config('gambut.materi', []);
+        $isMateriRoute = request()->routeIs('materi*');
+        $isMateriIndex = request()->routeIs('materi');
+      @endphp
       <nav class="sidebar-nav">
         <a class="{{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}"><span>⌂</span> Beranda</a>
-        <a class="{{ request()->routeIs('materi*') ? 'active' : '' }}" href="{{ route('materi') }}"><span>▤</span> Materi Belajar</a>
+        <div class="sidebar-group {{ $isMateriRoute ? 'is-open' : '' }}" data-sidebar-group="materi">
+          <div class="sidebar-group-trigger {{ $isMateriRoute ? 'active' : '' }}">
+            <a
+              class="sidebar-group-link"
+              href="{{ route('materi') }}"
+              data-sidebar-parent-link
+              data-current-is-index="{{ $isMateriIndex ? 'true' : 'false' }}"
+            ><span>▤</span> Materi Belajar</a>
+            <button
+              type="button"
+              class="sidebar-sub-toggle"
+              data-sidebar-toggle
+              aria-expanded="{{ $isMateriRoute ? 'true' : 'false' }}"
+              aria-controls="sidebar-materi-sub"
+              aria-label="Tampilkan atau sembunyikan sub-bab materi"
+            >
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6l4 4 4-4"/>
+              </svg>
+            </button>
+          </div>
+          <div class="sidebar-submenu" id="sidebar-materi-sub" data-sidebar-submenu{{ $isMateriRoute ? '' : ' hidden' }}>
+            @foreach($sidebarMateri as $sub)
+              @php
+                $isSubActive = request()->routeIs('materi.detail') && request()->route('key') === $sub['key'];
+              @endphp
+              <a class="sidebar-subitem {{ $isSubActive ? 'is-sub-active' : '' }}" href="{{ route('materi.detail', $sub['key']) }}">
+                <span class="sub-num">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                <span class="sub-title">{{ $sub['title'] }}</span>
+              </a>
+            @endforeach
+            <a class="sidebar-subitem is-eval {{ request()->routeIs('materi.evaluasi') ? 'is-sub-active' : '' }}" href="{{ route('materi.evaluasi') }}">
+              <span class="sub-num">★</span>
+              <span class="sub-title">Evaluasi Akhir</span>
+            </a>
+          </div>
+        </div>
         <a class="{{ request()->routeIs('simulasi') ? 'active' : '' }}" href="{{ route('simulasi') }}"><span>◌</span> Simulasi</a>
         <a class="{{ request()->routeIs('misi') ? 'active' : '' }}" href="{{ route('misi') }}"><span>◇</span> Misi Interaktif</a>
         <a class="{{ request()->routeIs('perbandingan') ? 'active' : '' }}" href="{{ route('perbandingan') }}"><span>⇄</span> Perbandingan</a>
@@ -69,7 +110,7 @@
       csrf: document.querySelector('meta[name="csrf-token"]').content
     };
   </script>
-  <script src="{{ asset('js/app.js') }}"></script>
+  <script src="{{ asset('js/app.js') }}?v={{ filemtime(public_path('js/app.js')) }}"></script>
   @stack('scripts')
 </body>
 </html>

@@ -97,4 +97,22 @@ class MateriQuizTest extends TestCase
             ->assertStatus(200)
             ->assertSee('7. Simulator Kubah Gambut');
     }
+
+    public function test_sidebar_renders_collapsible_subbab_children(): void
+    {
+        $nonMateriResponse = $this->get(route('simulasi'));
+        $nonMateriResponse->assertStatus(200);
+        $nonMateriResponse->assertSee('data-sidebar-group="materi"', false);
+        $nonMateriResponse->assertSee('id="sidebar-materi-sub" data-sidebar-submenu hidden', false);
+
+        $materiResponse = $this->get(route('materi'));
+        $materiResponse->assertStatus(200);
+        $materiResponse->assertSee('sidebar-group is-open', false);
+        $materiResponse->assertDontSee('id="sidebar-materi-sub" data-sidebar-submenu hidden', false);
+        $materiResponse->assertSee('Evaluasi Akhir');
+
+        $detailResponse = $this->get(route('materi.detail', 'hidrologi'));
+        $detailResponse->assertStatus(200);
+        $detailResponse->assertSee('sidebar-subitem is-sub-active" href="' . route('materi.detail', 'hidrologi') . '"', false);
+    }
 }
