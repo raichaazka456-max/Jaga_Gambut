@@ -9,20 +9,41 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    public function showLogin() { return view('auth.login'); }
+    public function showLogin()
+    {
+        return view('auth.login');
+    }
 
-    public function showRegister() { return view('auth.register'); }
+    public function showRegister()
+    {
+        return view('auth.register');
+    }
+
 
     public function login(Request $request)
     {
-        $cred = $request->validate(['email' => 'required|email', 'password' => 'required']);
+        $cred = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+            'captcha' => 'required|captcha',
+        ], [
+            'captcha.required' => 'Captcha wajib diisi.',
+            'captcha.captcha' => 'Kode captcha salah.',
+        ]);
 
-        if (! Auth::attempt($cred, $request->boolean('remember'))) {
-            return back()->withErrors(['email' => 'Email atau kata sandi salah.'])->onlyInput('email');
+        unset($cred['captcha']);
+
+        if (!Auth::attempt($cred, $request->boolean('remember'))) {
+            return back()
+                ->withErrors(['email' => 'Email atau kata sandi salah.'])
+                ->onlyInput('email');
         }
+
         $request->session()->regenerate();
+
         return redirect()->intended(route('dashboard'));
     }
+
 
     public function register(Request $request)
     {
