@@ -21,10 +21,12 @@
     <p>Pelajari tiga konsep kunci di bawah ini secara berurutan sebelum mencoba simulasi dan kuis sub-bab.</p>
   </div>
 
-  @if($materiItem['key'] === 'gambut')
+  @if(!empty($materiItem['image']))
     <figure class="materi-hero-figure">
-      <img src="{{ asset('images/lahan_gambut.jpeg') }}" alt="Ekosistem lahan gambut basah">
-      <figcaption>Ekosistem lahan gambut basah menyimpan cadangan air dan karbon dalam lapisan bahan organik yang tebal.</figcaption>
+      <img src="{{ asset($materiItem['image']) }}" alt="{{ $materiItem['image_alt'] ?? $materiItem['title'] }}">
+      @if(!empty($materiItem['image_caption']))
+        <figcaption>{{ $materiItem['image_caption'] }}</figcaption>
+      @endif
     </figure>
   @endif
 

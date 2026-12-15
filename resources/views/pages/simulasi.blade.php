@@ -7,21 +7,21 @@
   <p>Ubah satu kondisi dan amati dampaknya. Gunakan 7 simulasi interaktif ini untuk memahami hubungan air, api, asap, karbon, subsiden, dan restorasi gambut.</p>
 </div>
 
+@include('partials.sim-hydro')
 @include('partials.sim-peat')
+@include('partials.sim-firefighting')
 @include('partials.sim-smoke')
-@include('partials.sim-carbon')
 @include('partials.sim-subsidence')
 @include('partials.sim-paludi')
-@include('partials.sim-firefighting')
-@include('partials.sim-hydro')
+@include('partials.sim-carbon')
 @endsection
 
 @push('scripts')
+<script src="{{ asset('js/sim-hydro.js') }}"></script>
 <script src="{{ asset('js/sim-peat.js') }}"></script>
+<script src="{{ asset('js/sim-firefighting.js') }}"></script>
 <script src="{{ asset('js/sim-smoke.js') }}"></script>
-<script src="{{ asset('js/sim-carbon.js') }}"></script>
 <script src="{{ asset('js/sim-subsidence.js') }}"></script>
 <script src="{{ asset('js/sim-paludi.js') }}"></script>
-<script src="{{ asset('js/sim-firefighting.js') }}"></script>
-<script src="{{ asset('js/sim-hydro.js') }}"></script>
+<script src="{{ asset('js/sim-carbon.js') }}"></script>
 @endpush

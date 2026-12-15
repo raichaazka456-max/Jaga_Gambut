@@ -28,6 +28,10 @@ class MateriQuizTest extends TestCase
 
             $response->assertStatus(200);
             $response->assertSee($item['title']);
+            $this->assertNotEmpty($item['image'] ?? null, "Image missing for {$key}");
+            $this->assertFileExists(public_path($item['image']));
+            $response->assertSee('materi-hero-figure', false);
+            $response->assertSee($item['image']);
             $response->assertSee('js/quiz.js');
             $response->assertDontSee('js/subbab-quiz.js');
             $response->assertSee('subbab_' . $key);
@@ -45,8 +49,13 @@ class MateriQuizTest extends TestCase
         }
 
         
+        $this->get(route('materi.detail', 'gambut'))
+            ->assertSee('Simulator Kubah Gambut')
+            ->assertDontSee('1. Simulator Kubah Gambut');
+
         $this->get(route('materi.detail', 'hidrologi'))
-            ->assertDontSee('7. Simulator Kubah Gambut');
+            ->assertSee('Simulator Penampang Lahan Gambut')
+            ->assertDontSee('2. Simulator Penampang Lahan Gambut');
     }
 
     public function test_evaluasi_akhir_renders_combined_quiz_from_bab_1_to_6(): void
@@ -95,7 +104,8 @@ class MateriQuizTest extends TestCase
 
         $this->get(route('simulasi'))
             ->assertStatus(200)
-            ->assertSee('7. Simulator Kubah Gambut');
+            ->assertSee('1. Simulator Kubah Gambut')
+            ->assertSee('2. Simulator Penampang Lahan Gambut');
     }
 
     public function test_sidebar_renders_collapsible_subbab_children(): void

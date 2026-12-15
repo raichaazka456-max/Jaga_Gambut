@@ -1,6 +1,6 @@
 <section id="sim-subsidence" class="card-section">
   <div class="section-header">
-    <h2>{{ empty($hideSimNumber) ? '4. ' : '' }}Simulator Subsiden (Penurunan Permukaan Tanah Gambut)</h2>
+    <h2>{{ empty($hideSimNumber) ? '5. ' : '' }}Simulator Subsiden (Penurunan Permukaan Tanah Gambut)</h2>
     <p>Geser kedalaman parit dan durasi tahun untuk melihat bagaimana tanah gambut mengempis permanen, membuat pohon miring, dan memicu banjir.</p>
   </div>
 

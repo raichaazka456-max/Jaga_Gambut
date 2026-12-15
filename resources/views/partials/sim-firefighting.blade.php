@@ -1,6 +1,6 @@
 <section id="sim-firefighting" class="card-section">
   <div class="section-header">
-    <h2>{{ empty($hideSimNumber) ? '6. ' : '' }}Simulator Embung & Sumur Bor (Respons Pemadaman Dini)</h2>
+    <h2>{{ empty($hideSimNumber) ? '3. ' : '' }}Simulator Embung & Sumur Bor (Respons Pemadaman Dini)</h2>
     <p>Atur jumlah sumur bor dan kecepatan tiba regu pemadam (MPA) saat muncul titik panas sebelum api menjalar ke gambut dalam.</p>
   </div>
 

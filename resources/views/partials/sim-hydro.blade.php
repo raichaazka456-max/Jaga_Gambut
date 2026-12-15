@@ -1,6 +1,6 @@
 <section id="sim-hydro" class="card-section">
   <div class="section-header">
-    <h2>{{ empty($hideSimNumber) ? '7. ' : '' }}Simulator Kubah Gambut (Fungsi Spons Penyimpan Air)</h2>
+    <h2>{{ empty($hideSimNumber) ? '1. ' : '' }}Simulator Kubah Gambut (Fungsi Spons Penyimpan Air)</h2>
     <p>Gambut alami menyerap air hujan seperti spons raksasa. Ubah tutupan hutan dan curah hujan untuk melihat risiko banjir di sungai hilir.</p>
   </div>
 

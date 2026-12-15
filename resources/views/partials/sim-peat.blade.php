@@ -1,6 +1,6 @@
 <section id="simulator" class="card-section">
       <div class="section-header">
-        <h2>{{ empty($hideSimNumber) ? '1. ' : '' }}Simulator Penampang Lahan Gambut (Cross-Section)</h2>
+        <h2>{{ empty($hideSimNumber) ? '2. ' : '' }}Simulator Penampang Lahan Gambut (Cross-Section)</h2>
         <p>Pilih tahapan kronologi atau geser Tinggi Muka Air (TMA) secara manual, lalu uji coba <strong>Sulut Percikan Api</strong> untuk melihat reaksi tanah gambut.</p>
       </div>
 

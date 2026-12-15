@@ -1,6 +1,6 @@
 <section id="sim-paludi" class="card-section">
   <div class="section-header">
-    <h2>{{ empty($hideSimNumber) ? '5. ' : '' }}Simulator Paludikultur (Budidaya Ramah Gambut Tanpa Bakar)</h2>
+    <h2>{{ empty($hideSimNumber) ? '6. ' : '' }}Simulator Paludikultur (Budidaya Ramah Gambut Tanpa Bakar)</h2>
     <p>Pilih komoditas dan geser luas lahan untuk melihat perbedaan kondisi air tanah, bentuk vegetasi, dan hasil ekonomi warga.</p>
   </div>
 
