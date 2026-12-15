@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Score;
 use App\Support\AchievementService;
+use App\Support\QuizBank;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -54,20 +55,7 @@ class ScoreController extends Controller
 
     private function resolveQuizQuestions(string $type): array
     {
-        if ($type === 'quiz') {
-            return config('gambut.quiz', []);
-        }
-
-        if ($type === 'evaluasi') {
-            return config('gambut.evaluasi_quiz', []);
-        }
-
-        if (str_starts_with($type, 'subbab_')) {
-            $key = substr($type, 7);
-            return config("gambut.subbab_quizzes.{$key}", []);
-        }
-
-        return [];
+        return QuizBank::forScope($type);
     }
 
     public function dashboard(Request $request)

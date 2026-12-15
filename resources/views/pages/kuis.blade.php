@@ -5,5 +5,5 @@
 @include('partials.quiz')
 @endsection
 @push('scripts')
-<script>window.GAMBUT = { quiz: @json(config('gambut.quiz')) };</script><script src="{{ asset('js/quiz.js') }}"></script>
+<script>window.GAMBUT = { quiz: @json($quizQuestions ?? config('gambut.quiz')) };</script><script src="{{ asset('js/quiz.js') }}"></script>
 @endpush

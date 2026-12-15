@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\QuizBank;
+
 class PageController extends Controller
 {
     public function home()
@@ -11,10 +13,16 @@ class PageController extends Controller
 
     public function materi()
     {
+        $materi = config('gambut.materi');
+        $subbabQuizzes = [];
+        foreach ($materi as $item) {
+            $subbabQuizzes[$item['key']] = QuizBank::forScope('subbab_' . $item['key']);
+        }
+
         return view('materi', [
-            'materi' => config('gambut.materi'),
-            'subbabQuizzes' => config('gambut.subbab_quizzes', []),
-            'evaluasiCount' => count(config('gambut.evaluasi_quiz', [])),
+            'materi' => $materi,
+            'subbabQuizzes' => $subbabQuizzes,
+            'evaluasiCount' => count(QuizBank::forScope('evaluasi')),
         ]);
     }
 
@@ -28,7 +36,7 @@ class PageController extends Controller
         $materi = $allMateri[$currentIndex];
         $prevMateri = $allMateri[$currentIndex - 1] ?? null;
         $nextMateri = $allMateri[$currentIndex + 1] ?? null;
-        $subbabQuiz = config("gambut.subbab_quizzes.{$key}", []);
+        $subbabQuiz = QuizBank::forScope("subbab_{$key}");
 
         return view('pages.materi-detail', [
             'materiItem' => $materi,
@@ -44,7 +52,7 @@ class PageController extends Controller
     {
         return view('pages.evaluasi', [
             'allMateri' => config('gambut.materi'),
-            'evaluasiQuiz' => config('gambut.evaluasi_quiz', []),
+            'evaluasiQuiz' => QuizBank::forScope('evaluasi'),
         ]);
     }
 
@@ -65,6 +73,8 @@ class PageController extends Controller
 
     public function kuis()
     {
-        return view('pages.kuis');
+        return view('pages.kuis', [
+            'quizQuestions' => QuizBank::forScope('quiz'),
+        ]);
     }
 }

@@ -2,91 +2,103 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\RekapExport;
 use App\Models\Score;
 use App\Models\User;
+use App\Support\RekapService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
+use Illuminate\Validation\Rule;
+use Maatwebsite\Excel\Facades\Excel;
 
 class GuruDashboardController extends Controller
 {
     public function index(Request $request)
     {
-        $guru = $request->user();
-        $subbabTypes = Score::subbabTypes();
-        $subbabCount = count($subbabTypes);
+        $filters = $this->validatedFilters($request);
+        $data = RekapService::buildDashboardData($filters);
 
-        $studentUsers = User::query()
-            ->where('role', User::ROLE_SISWA)
-            ->orderBy('name')
-            ->get(['id', 'name', 'email', 'created_at']);
+        return view('guru.dashboard', array_merge($data, [
+            'guru' => $request->user(),
+        ]));
+    }
 
-        $studentIds = $studentUsers->pluck('id');
+    public function show(User $user)
+    {
+        abort_unless($user->isSiswa(), 404);
 
-        $bestByUser = Score::query()
-            ->whereIn('user_id', $studentIds)
-            ->selectRaw('user_id, type, MAX(points) as best, COUNT(*) as attempts, MAX(created_at) as last_played_at')
-            ->groupBy('user_id', 'type')
-            ->get()
-            ->groupBy('user_id');
+        return view('guru.siswa-detail', RekapService::buildStudentDetail($user));
+    }
 
-        $students = $studentUsers->map(function (User $student) use ($bestByUser, $subbabTypes) {
-            $rows = $bestByUser->get($student->id, collect());
+    public function updateKelas(Request $request, User $user)
+    {
+        abort_unless($user->isSiswa(), 404);
 
-            $dragdrop = (int) ($rows->firstWhere('type', 'dragdrop')?->best ?? 0);
-            $quiz = (int) ($rows->firstWhere('type', 'quiz')?->best ?? 0);
-            $evaluasi = (int) ($rows->firstWhere('type', 'evaluasi')?->best ?? 0);
+        $validated = $request->validate([
+            'kelas' => 'nullable|string|max:50',
+        ]);
 
-            $subbabScores = $rows->whereIn('type', $subbabTypes);
-            $subbabTotal = (int) $subbabScores->sum('best');
-            $subbabDone = $subbabScores->count();
-            $attempts = (int) $rows->sum('attempts');
+        $kelas = trim((string) ($validated['kelas'] ?? ''));
+        $user->update(['kelas' => $kelas !== '' ? $kelas : null]);
 
-            $latestTimestamp = $rows->max('last_played_at');
+        return back()->with('status', "Kelas untuk {$user->name} berhasil diperbarui.");
+    }
 
-            return [
-                'id' => $student->id,
-                'name' => $student->name,
-                'email' => $student->email,
-                'dragdrop' => $dragdrop,
-                'subbab' => $subbabTotal,
-                'subbab_done' => $subbabDone,
-                'evaluasi' => $evaluasi,
-                'quiz' => $quiz,
-                'total' => $dragdrop + $subbabTotal + $evaluasi + $quiz,
-                'attempts' => $attempts,
-                'last_played_at' => $latestTimestamp ? Carbon::parse($latestTimestamp) : null,
-            ];
-        })->sortBy([
-            ['total', 'desc'],
-            ['name', 'asc'],
-        ])->values();
+    public function resetScores(Request $request, User $user)
+    {
+        abort_unless($user->isSiswa(), 404);
 
-        $totalStoredScores = Score::query()
-            ->whereIn('user_id', $studentIds)
-            ->count();
+        $allowedTypes = array_merge(
+            ['all', 'dragdrop', 'quiz', 'evaluasi'],
+            Score::subbabTypes()
+        );
 
-        $totalAccumulatedPoints = (int) Score::query()
-            ->whereIn('user_id', $studentIds)
-            ->sum('points');
+        $validated = $request->validate([
+            'type' => ['nullable', 'string', Rule::in($allowedTypes)],
+        ]);
 
-        $activeStudentsCount = $students->where('attempts', '>', 0)->count();
+        $type = $validated['type'] ?? 'all';
+        $query = Score::query()->where('user_id', $user->id);
 
-        $recentScores = Score::query()
-            ->with('user:id,name,email,role')
-            ->whereIn('user_id', $studentIds)
-            ->latest()
-            ->limit(20)
-            ->get();
+        if ($type !== 'all') {
+            $query->where('type', $type);
+        }
 
-        return view('guru.dashboard', [
-            'guru' => $guru,
-            'studentCount' => $studentUsers->count(),
-            'activeStudentsCount' => $activeStudentsCount,
-            'totalStoredScores' => $totalStoredScores,
-            'totalAccumulatedPoints' => $totalAccumulatedPoints,
-            'subbabCount' => $subbabCount,
-            'students' => $students,
-            'recentScores' => $recentScores,
+        $deleted = $query->delete();
+        $label = $type === 'all' ? 'seluruh aktivitas' : Score::labelForType($type);
+
+        return back()->with('status', "Berhasil mereset {$deleted} riwayat skor ({$label}) milik {$user->name}.");
+    }
+
+    public function exportExcel(Request $request)
+    {
+        $filters = $this->validatedFilters($request);
+        $data = RekapService::buildDashboardData($filters);
+        $filename = 'rekap-nilai-jaga-gambut-' . now()->format('Y-m-d') . '.xlsx';
+
+        return Excel::download(new RekapExport($data), $filename);
+    }
+
+    public function exportPdf(Request $request)
+    {
+        $filters = $this->validatedFilters($request);
+        $data = RekapService::buildDashboardData($filters);
+        $filename = 'rekap-nilai-jaga-gambut-' . now()->format('Y-m-d') . '.pdf';
+
+        return Pdf::loadView('guru.rekap-pdf', array_merge($data, [
+            'guru' => $request->user(),
+            'printedAt' => now(),
+        ]))
+            ->setPaper('a4', 'landscape')
+            ->download($filename);
+    }
+
+    private function validatedFilters(Request $request): array
+    {
+        return $request->validate([
+            'search' => 'nullable|string|max:80',
+            'kelas' => 'nullable|string|max:50',
+            'status' => 'nullable|in:all,active,inactive,tuntas,belum_tuntas',
         ]);
     }
 }

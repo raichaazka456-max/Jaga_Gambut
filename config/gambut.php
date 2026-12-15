@@ -6,6 +6,13 @@ return [
         'name' => env('GURU_NAME', 'Guru Jaga Gambut'),
         'email' => env('GURU_EMAIL'),
         'password' => env('GURU_PASSWORD'),
+        'kkm' => (int) env('GURU_KKM', 75),
+    ],
+
+    'admin' => [
+        'name' => env('ADMIN_NAME', 'Admin Jaga Gambut'),
+        'email' => env('ADMIN_EMAIL'),
+        'password' => env('ADMIN_PASSWORD'),
     ],
 
     

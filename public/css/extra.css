@@ -851,3 +851,67 @@ section.card-section,.home-paths{background:#fffdf8;border-color:var(--theme-bor
         font-size: 10px !important;
     }
 }
+
+
+/* Guru Portal Styles */
+.guru-header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:1.1rem}
+.guru-header-row .section-header{margin-bottom:0}
+.guru-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.guru-btn{display:inline-flex;align-items:center;gap:6px;padding:.58rem .95rem;border-radius:6px;border:1px solid transparent;font:700 12px inherit;cursor:pointer;text-decoration:none;transition:background .18s,border-color .18s,color .18s}
+.guru-btn-primary{background:#183c32;color:#f4f1e8!important}
+.guru-btn-primary:hover{background:#275847;color:#fff!important}
+.guru-btn-accent{background:#d77842;color:#18352e!important}
+.guru-btn-accent:hover{background:#c76536;color:#fff!important}
+.guru-btn-outline{background:#fffdf8;color:#183c32!important;border-color:#b9cbb8}
+.guru-btn-outline:hover{background:#e8eee2}
+.guru-btn-danger{background:#f1d4c9;color:#71392d!important;border-color:#e2b2a1}
+.guru-btn-danger:hover{background:#e5b9a8}
+.guru-btn-sm{padding:.38rem .7rem;font-size:11px}
+
+.guru-alert{padding:.85rem 1rem;border-radius:8px;margin-bottom:1rem;font-size:13px;font-weight:600;border-left:4px solid #2e6b54;background:#edf4e9;color:#18352e}
+.guru-alert.is-error{border-left-color:#b94a43;background:#f8e2de;color:#71392d}
+
+.guru-filter-form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;padding:14px;background:#f1f4eb;border:1px solid #d5e0d3;border-radius:8px;margin-bottom:1.2rem}
+.guru-field{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;color:#18352e}
+.guru-input,.guru-select,.guru-textarea{width:100%;padding:.55rem .75rem;border:1px solid #c5d3c2;border-radius:6px;background:#fffdf8;color:#18352e;font:inherit;font-size:13px}
+.guru-input:focus,.guru-select:focus,.guru-textarea:focus{outline:none;border-color:#2e6b54}
+.guru-filter-buttons{display:flex;gap:8px;flex-wrap:wrap}
+
+.guru-badge{display:inline-block;padding:.2rem .55rem;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.guru-badge-safe{background:#d5e3ae;color:#18352e}
+.guru-badge-warn{background:#f4e8cf;color:#714522}
+.guru-badge-danger{background:#f1d4c9;color:#71392d}
+.guru-badge-muted{background:#e8eee2;color:#60736a}
+
+.guru-chart-card{padding:16px;background:#f5f7f1;border:1px solid #d5e0d3;border-radius:8px;margin-bottom:1.1rem}
+.guru-chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.guru-chart-toggle{display:inline-flex;gap:6px}
+.guru-chart-wrap{position:relative;padding-top:12px}
+.guru-chart-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;align-items:end;min-height:190px;padding:18px 8px 0;border-bottom:2px solid #cbd9c8;position:relative}
+.guru-kkm-line{position:absolute;left:0;right:0;border-top:2px dashed #d77842;pointer-events:none;z-index:2}
+.guru-kkm-label{position:absolute;right:6px;top:-18px;background:#fffdf8;color:#c85b32;font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;border:1px solid #e6baa2}
+.guru-bar-col{display:flex;flex-direction:column;align-items:center;gap:6px;height:170px;justify-content:flex-end;position:relative;z-index:3}
+.guru-bar-val{font-size:11px;font-weight:800;color:#18352e}
+.guru-bar{width:100%;max-width:44px;min-height:4px;border-radius:6px 6px 0 0;background:#2e6b54;transition:height .25s ease,background .18s}
+.guru-bar.is-below-kkm{background:#d77842}
+.guru-bar.is-empty{background:#cbd9c8}
+.guru-bar-label{font-size:11px;font-weight:700;color:#60736a;text-align:center;line-height:1.2;margin-top:6px}
+
+.guru-scope-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.1rem}
+.guru-scope-tab{padding:.48rem .85rem;border-radius:6px;border:1px solid #cbd9c8;background:#f1f4eb;color:#18352e!important;text-decoration:none!important;font-size:12px;font-weight:700}
+.guru-scope-tab.is-active{background:#183c32;color:#f4f1e8!important;border-color:#183c32}
+.guru-soal-card{padding:16px;background:#f5f7f1;border:1px solid #d5e0d3;border-radius:8px;margin-bottom:12px}
+.guru-soal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.guru-options-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.guru-opt-pill{padding:7px 10px;border-radius:6px;border:1px solid #d5e0d3;background:#fffdf8;font-size:12px;color:#18352e}
+.guru-opt-pill.is-answer{background:#edf4e9;border-color:#6f965f;font-weight:700}
+
+@media(max-width:900px){
+  .guru-filter-form{grid-template-columns:1fr 1fr}
+  .guru-chart-grid{grid-template-columns:repeat(3,minmax(0,1fr));min-height:auto}
+  .guru-kkm-line{display:none}
+  .guru-options-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .guru-filter-form{grid-template-columns:1fr}
+}

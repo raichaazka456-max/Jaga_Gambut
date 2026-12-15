@@ -42,12 +42,26 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         $user = $request->user();
+        $intended = $request->session()->get('url.intended');
+        $intendedPath = is_string($intended) ? (string) parse_url($intended, PHP_URL_PATH) : '';
+
+        if ($user->isAdmin()) {
+            if (str_starts_with($intendedPath, '/guru')) {
+                $request->session()->forget('url.intended');
+            }
+
+            return redirect()->intended(route('admin.dashboard'));
+        }
+
         if ($user->isGuru()) {
+            if (str_starts_with($intendedPath, '/admin')) {
+                $request->session()->forget('url.intended');
+            }
+
             return redirect()->intended(route('guru.dashboard'));
         }
 
-        $intended = $request->session()->get('url.intended');
-        if (is_string($intended) && str_starts_with((string) parse_url($intended, PHP_URL_PATH), '/guru')) {
+        if (str_starts_with($intendedPath, '/guru') || str_starts_with($intendedPath, '/admin')) {
             $request->session()->forget('url.intended');
         }
 
@@ -60,13 +74,16 @@ class AuthController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:60',
             'email' => 'required|email|max:120|unique:users,email',
+            'kelas' => 'nullable|string|max:50',
             'password' => 'required|string|min:6|confirmed',
         ]);
+        $kelas = trim((string) ($data['kelas'] ?? ''));
         $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
             'role' => User::ROLE_SISWA,
+            'kelas' => $kelas !== '' ? $kelas : null,
         ]);
         Auth::login($user);
         $request->session()->regenerate();

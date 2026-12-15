@@ -69,8 +69,11 @@
       <nav class="sidebar-nav">
         <a class="{{ request()->routeIs('leaderboard') ? 'active' : '' }}" href="{{ route('leaderboard') }}"><span>♧</span> Papan Peringkat</a>
         @auth
-          @if(auth()->user()->isGuru())
-            <a class="{{ request()->routeIs('guru.dashboard') ? 'active' : '' }}" href="{{ route('guru.dashboard') }}"><span>◫</span> Dashboard Guru</a>
+          @if(auth()->user()->isAdmin())
+            <a class="{{ request()->routeIs('admin.*') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}"><span>⚙</span> Dashboard Admin</a>
+          @elseif(auth()->user()->isGuru())
+            <a class="{{ request()->routeIs('guru.dashboard', 'guru.siswa.*') ? 'active' : '' }}" href="{{ route('guru.dashboard') }}"><span>◫</span> Dashboard Guru</a>
+            <a class="{{ request()->routeIs('guru.soal.*') ? 'active' : '' }}" href="{{ route('guru.soal.index') }}"><span>✎</span> Kelola Soal</a>
           @else
             <a class="{{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}"><span>◫</span> Dashboard Saya</a>
           @endif
@@ -92,8 +95,13 @@
         <div class="topbar-user">
           <span class="status-dot"></span>
           @auth
+            @php
+              $avatarDashboardUrl = auth()->user()->isAdmin()
+                ? route('admin.dashboard')
+                : (auth()->user()->isGuru() ? route('guru.dashboard') : route('dashboard'));
+            @endphp
             <span>Halo, {{ \Illuminate\Support\Str::limit(auth()->user()->name, 18) }}</span>
-            <a href="{{ auth()->user()->isGuru() ? route('guru.dashboard') : route('dashboard') }}" class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</a>
+            <a href="{{ $avatarDashboardUrl }}" class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</a>
           @else
             <a href="{{ route('login') }}">Masuk</a>
           @endauth

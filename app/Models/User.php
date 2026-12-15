@@ -16,12 +16,14 @@ class User extends Authenticatable
 
     public const ROLE_SISWA = 'siswa';
     public const ROLE_GURU = 'guru';
+    public const ROLE_ADMIN = 'admin';
 
     protected $fillable = [
         'name',
         'email',
         'password',
         'role',
+        'kelas',
     ];
 
     public function scores(): HasMany
@@ -32,6 +34,11 @@ class User extends Authenticatable
     public function isGuru(): bool
     {
         return $this->role === self::ROLE_GURU;
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
     }
 
     public function isSiswa(): bool

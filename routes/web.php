@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GuruDashboardController;
+use App\Http\Controllers\GuruSoalController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ScoreController;
 use Illuminate\Support\Facades\Route;
@@ -36,4 +38,23 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'guru'])->prefix('guru')->name('guru.')->group(function () {
     Route::get('/dashboard', [GuruDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/export/excel', [GuruDashboardController::class, 'exportExcel'])->name('export.excel');
+    Route::get('/export/pdf', [GuruDashboardController::class, 'exportPdf'])->name('export.pdf');
+
+    Route::get('/siswa/{user}', [GuruDashboardController::class, 'show'])->name('siswa.show');
+    Route::patch('/siswa/{user}/kelas', [GuruDashboardController::class, 'updateKelas'])->name('siswa.kelas');
+    Route::post('/siswa/{user}/reset-scores', [GuruDashboardController::class, 'resetScores'])->name('siswa.reset');
+
+    Route::get('/soal', [GuruSoalController::class, 'index'])->name('soal.index');
+    Route::post('/soal/{scope}/enable-edit', [GuruSoalController::class, 'editScope'])->name('soal.enable');
+    Route::post('/soal/{scope}', [GuruSoalController::class, 'store'])->name('soal.store');
+    Route::put('/soal/item/{question}', [GuruSoalController::class, 'update'])->name('soal.update');
+    Route::delete('/soal/item/{question}', [GuruSoalController::class, 'destroy'])->name('soal.destroy');
+    Route::post('/soal/{scope}/reset', [GuruSoalController::class, 'reset'])->name('soal.reset');
+});
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
+    Route::post('/guru', [AdminController::class, 'storeGuru'])->name('guru.store');
+    Route::delete('/guru/{user}', [AdminController::class, 'destroyGuru'])->name('guru.destroy');
 });

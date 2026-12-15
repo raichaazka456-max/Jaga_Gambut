@@ -11,6 +11,7 @@
     @csrf
       <label>Nama<input type="text" name="name" value="{{ old('name') }}" required autofocus></label>
       <label>Email<input type="email" name="email" value="{{ old('email') }}" required></label>
+      <label>Kelas (opsional)<input type="text" name="kelas" value="{{ old('kelas') }}" placeholder="Contoh: VII-A" maxlength="50"></label>
       <label>Kata Sandi (min. 6 karakter)<input type="password" name="password" required></label>
       <label>Ulangi Kata Sandi<input type="password" name="password_confirmation" required></label>
     <button type="submit" class="btn-spark">Buat Akun</button>
