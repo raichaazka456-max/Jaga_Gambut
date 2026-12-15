@@ -69,7 +69,11 @@
       <nav class="sidebar-nav">
         <a class="{{ request()->routeIs('leaderboard') ? 'active' : '' }}" href="{{ route('leaderboard') }}"><span>♧</span> Papan Peringkat</a>
         @auth
-          <a class="{{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}"><span>◫</span> Dashboard Saya</a>
+          @if(auth()->user()->isGuru())
+            <a class="{{ request()->routeIs('guru.dashboard') ? 'active' : '' }}" href="{{ route('guru.dashboard') }}"><span>◫</span> Dashboard Guru</a>
+          @else
+            <a class="{{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}"><span>◫</span> Dashboard Saya</a>
+          @endif
         @endauth
       </nav>
       <div class="sidebar-bottom">
@@ -89,7 +93,7 @@
           <span class="status-dot"></span>
           @auth
             <span>Halo, {{ \Illuminate\Support\Str::limit(auth()->user()->name, 18) }}</span>
-            <a href="{{ route('dashboard') }}" class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</a>
+            <a href="{{ auth()->user()->isGuru() ? route('guru.dashboard') : route('dashboard') }}" class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</a>
           @else
             <a href="{{ route('login') }}">Masuk</a>
           @endauth

@@ -2,6 +2,12 @@
 
 return [
 
+    'guru' => [
+        'name' => env('GURU_NAME', 'Guru Jaga Gambut'),
+        'email' => env('GURU_EMAIL'),
+        'password' => env('GURU_PASSWORD'),
+    ],
+
     
     'cards' => [
         ['id'=>'sekat','target'=>'zona-kanal','color'=>'#38bdf8','title'=>'Bangun Sekat Kanal','desc'=>'Menahan laju air di saluran drainase agar muka air gambut naik kembali.','exp'=>'Tepat! Sekat kanal memperlambat keluarnya air dari saluran drainase sehingga gambut kembali basah (Rewetting).','icon'=>'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16"/>'],
